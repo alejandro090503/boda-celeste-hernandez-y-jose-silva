@@ -4418,6 +4418,8 @@ window.CelQR=(function(){
         var inv = d && d.invitado;
         /* Si el panel no la conoce no se deja confirmar */
         if (!inv){ anulada = true; pintarEstado(); note.style.display = 'none'; setFeedback('No encontramos tu invitación. Pide a los novios que te envíen tu enlace de nuevo.'); return; }
+        /* Si la renombraron en el panel, el link enviado trae el nombre viejo: se usa el actual */
+        if (inv.nombre && inv.nombre !== para) para = inv.nombre;
         /* Los menores también ocupan pase y llevan su nombre: total = pases + menores */
         if (typeof inv.pases === 'number' && inv.pases > 0) pasesAsignados = Math.min(30, inv.pases + (inv.pases_menores || 0));
         if (pasesAUsar > pasesAsignados) pasesAUsar = pasesAsignados;
